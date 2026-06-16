@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time-Series Foundation Models Require Explicit Domain-Level Benchmarks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand"><a href="/">Domain-Aware TSFM Evaluation</a></div>
+      <div class="links">
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#results">Results</a>
+        <a href="#tables">Tables</a>
+        <a href="#takeaways">Takeaways</a>
+        <!-- <a href="assets/paper.pdf">Paper</a> -->
+      </div>
+    </nav>
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Position Paper · ICML 2026</p>
+        <h2>Time-Series Foundation Models Require Explicit Domain-Level Benchmarks</h2>
+        <p class="subtitle" style="text-align: justify;"> 
+          Universal time-series foundation models can look strong on pooled leaderboards while failing inside specific deployment domains. This project argues for explicit domain-stratified evaluation to reveal those failures across health, finance, energy, nature, transport, and retail, where differences in sampling, noise, seasonality, and distribution shift can change which model performs best.
+        </p>
+        <div class="authors">
+          <span>Md Asif Bin Syed</span>
+          <span title="Click to see the portfolio"><a href="https://community.wvu.edu/~ma00087", target="_blank">Md Younus Ahamed</a></span>
+          <span>Azmine Toushik Wasi</span>
+        </div>
+        <div class="cta-row">
+          <!-- <a class="button primary" href="assets/paper.pdf">Read Paper</a>
+          <a class="button secondary" href="#results">View Results</a> -->
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/overview.jpg" alt="Overview diagram showing domain-specific challenges, limitations of universal foundation models, and explicit domain-level benchmarks" />
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="abstract" class="section narrow">
+      <p class="eyebrow">Abstract</p>
+      <h2>Why this matters</h2>
+      <p style="text-align: justify;">Time-series foundation models have shown strong benchmark performance, but common benchmark suites pool datasets from unevenly represented domains. This can hide whether a model is actually reliable in healthcare, finance, energy, retail, transport, or environmental forecasting. The paper evaluates seven TSFMs across 72 datasets from six domains and finds substantial cross-domain variability, showing that global scores are not enough for trustworthy model selection.</p>
+    </section>
+
+    <section id="motivation" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Core argument</p>
+        <h2>Time series domains are not interchangeable</h2>
+      </div>
+      <div class="cards three" style="text-align: center;">
+        <article class="card peach">
+          <h3>Different generative laws</h3>
+          <p>Weather and energy often contain physical structure and seasonal regularities. Finance is noisy, stochastic, and regime-dependent. A single universal prior can average incompatible assumptions.</p>
+        </article>
+        <article class="card yellow">
+          <h3>Different sampling regimes</h3>
+          <p>Clinical data may be irregular, multi-rate, and informative when missing. High-frequency finance is event-driven. Fixed patching and uniform-grid assumptions can break under these settings.</p>
+        </article>
+        <article class="card green">
+          <h3>Different drift behavior</h3>
+          <p>Covariate shift, concept drift, volatility bursts, patient-specific trajectories, and seasonal recalibration create domain-specific failure modes that pooled metrics can miss.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section stats-band">
+      <div class="stat">
+        <strong>7</strong>
+        <span>TSFMs evaluated</span>
+      </div>
+      <div class="stat">
+        <strong>72</strong>
+        <span>datasets</span>
+      </div>
+      <div class="stat">
+        <strong>6</strong>
+        <span>application domains</span>
+      </div>
+      <div class="stat">
+        <strong>2</strong>
+        <span>accuracy metrics</span>
+      </div>
+    </section>
+<section class="section scope-showcase">
+  <div class="scope-showcase-grid">
+    <div class="scope-showcase-card">
+      <div class="scope-kicker">Application domains</div>
+      <h3>Six real-world forecasting settings</h3>
+
+      <div class="scope-tags domain-tags">
+        <span>Health</span>
+        <span>Finance</span>
+        <span>Energy</span>
+        <span>Nature</span>
+        <span>Transport</span>
+        <span>Retail</span>
+      </div>
+    </div>
+
+    <div class="scope-showcase-card dark">
+      <div class="scope-kicker">Foundation models</div>
+      <h3>Seven TSFMs evaluated</h3>
+
+      <div class="scope-tags model-tags">
+        <span>Chronos</span>
+        <span>Sundial</span>
+        <span>TimeGPT</span>
+        <span>TimesFM</span>
+        <span>TimesMOE</span>
+        <span>ToTo</span>
+        <span>Moirai</span>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="results" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Empirical validation</p>
+        <h2>Rankings fragment across domains</h2>
+        <p>The same model can be strong in one domain and weak in another. These figures expose rank reversals and domain-specific win patterns that a single leaderboard average would flatten.</p>
+      </div>
+      <div class="gallery two">
+        <figure>
+          <img src="assets/MAE-Box.png" alt="MAE model rank distribution across six domains" />
+          <figcaption>MAE rank distribution by domain. Rank 1 is best; white circles denote mean rank.</figcaption>
+        </figure>
+       
+        <figure>
+          <img src="assets/MSE-Box.png" alt="MSE model rank distribution across six domains" />
+          <figcaption>MSE rank distribution reveals similar cross-domain instability.</figcaption>
+        </figure>
+     <figure class="count-figure">
+  <img src="assets/MAE-count.png" alt="MAE domain-wise win count radar chart" />
+  <figcaption>MAE domain-wise first-place counts show concentrated strengths rather than universal dominance.</figcaption>
+</figure>
+
+<figure class="count-figure">
+  <img src="assets/MSE-count.png" alt="MSE domain-wise win count radar chart" />
+  <figcaption>MSE win counts emphasize different model footprints across health, finance, nature, transport, retail, and energy.</figcaption>
+</figure>
+      </div>
+    </section>
+
+    <section id="tables" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Benchmark coverage</p>
+        <h2>Benchmark imbalance</h2>
+      </div>
+
+<div class="benchmark-card">
+  <p class="benchmark-note">
+    Existing benchmarks are domain-imbalanced, so pooled scores can hide weak performance in underrepresented areas.
+  </p>
+
+  <div class="benchmark-grid">
+    <div class="benchmark-panel">
+      <h4>GIFT-Eval</h4>
+
+      <div class="bar-row">
+        <span>Finance</span>
+        <div class="bar"><i style="width: 69.3%"></i></div>
+        <strong>69.3%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Energy</span>
+        <div class="bar"><i style="width: 1.4%"></i></div>
+        <strong>1.4%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Nature</span>
+        <div class="bar"><i style="width: 22.6%"></i></div>
+        <strong>22.6%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Health</span>
+        <div class="bar"><i style="width: 0.7%"></i></div>
+        <strong>0.7%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Retail</span>
+        <div class="bar"><i style="width: 2.6%"></i></div>
+        <strong>2.6%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Transport</span>
+        <div class="bar"><i style="width: 0.9%"></i></div>
+        <strong>0.9%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Web</span>
+        <div class="bar"><i style="width: 2.4%"></i></div>
+        <strong>2.4%</strong>
+      </div>
+    </div>
+
+    <div class="benchmark-panel">
+      <h4>TSFM-Bench</h4>
+
+      <div class="bar-row">
+        <span>Finance</span>
+        <div class="bar"><i style="width: 4.9%"></i></div>
+        <strong>4.9%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Energy</span>
+        <div class="bar"><i style="width: 10.3%"></i></div>
+        <strong>10.3%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Nature</span>
+        <div class="bar"><i style="width: 1.1%"></i></div>
+        <strong>1.1%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Health</span>
+        <div class="bar"><i style="width: 20%"></i></div>
+        <strong>20.0%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Retail</span>
+        <div class="bar"><i style="width: 0%"></i></div>
+        <strong>0.0%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Transport</span>
+        <div class="bar"><i style="width: 21.6%"></i></div>
+        <strong>21.6%</strong>
+      </div>
+
+      <div class="bar-row">
+        <span>Web</span>
+        <div class="bar"><i style="width: 41.9%"></i></div>
+        <strong>41.9%</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="table-figure-card">
+  <h3>Energy time series forecasting results</h3>
+  <p class="benchmark-note">
+    Detailed energy-domain results across datasets, horizons, models, MSE, MAE, average scores, and first-place counts.
+  </p>
+
+  <figure class="paper-table-figure">
+    <img src="assets/energy-table.png" alt="Energy time series forecasting results table from the paper" />
+    <figcaption>
+      Energy-domain forecasting results. Bold values indicate best performance for each row.
+    </figcaption>
+  </figure>
+</div>
+    </section>
+
+ <section id="takeaways" class="section roadmap-section">
+  <div class="roadmap-header">
+    <p class="eyebrow">Call to action</p>
+    <h2>What the TSFM community should do next</h2>
+    <p>
+      Our results suggest a shift away from only reporting pooled global scores. Domain-stratified benchmarking can reveal where TSFMs succeed, where they fail, and when domain-aware modeling is necessary.
+    </p>
+  </div>
+
+  <div class="roadmap">
+    <article class="roadmap-item">
+      <div class="roadmap-number">A1</div>
+      <div class="roadmap-content">
+        <span class="roadmap-label">Lowest-cost, highest-impact</span>
+        <h3>Report domain-stratified evaluation</h3>
+        <p>
+          Benchmarks such as Monash, GIFT-Eval, and TSFM-Bench already contain multiple domains. The key change is to report results by domain instead of hiding failures behind pooled averages.
+        </p>
+      </div>
+    </article>
+
+    <article class="roadmap-item">
+      <div class="roadmap-number">A2</div>
+      <div class="roadmap-content">
+        <span class="roadmap-label">Fair comparison</span>
+        <h3>Evaluate domain-aware models</h3>
+        <p>
+          Specialized models for medical irregularity, missingness, financial non-stationarity, or other domain-specific challenges should be compared directly against universal TSFMs under standardized domain-level benchmarks.
+        </p>
+      </div>
+    </article>
+
+    <article class="roadmap-item">
+      <div class="roadmap-number">A3</div>
+      <div class="roadmap-content">
+        <span class="roadmap-label">Long-term direction</span>
+        <h3>Build cross-domain transfer frameworks</h3>
+        <p>
+          Practitioners need a way to predict which source domains help or harm target domains. Useful transfer frameworks should consider sampling frequency, stationarity, causal structure, and drift behavior.
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div class="roadmap-summary">
+    <strong>Bottom line:</strong>
+    a model that performs best globally may still fail in a target domain. Domain-stratified reporting makes TSFM selection more reliable for real-world deployment.
+  </div>
+</section>
+  </main>
+
+<footer>
+  <!-- <p>Copyright © 2026 Md Asif Bin Syed, Md Younus Ahamed, and Azmine Toushik Wasi. All rights reserved.</p> -->
+  <p>Project page for “Time-Series Foundation Models Require Explicit Domain-Level Benchmarks.”</p>
+</footer>
+</body>
+</html>
